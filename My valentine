@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>هل تكون رفيقي في عيد الحب؟ 💕</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to bottom, #ffe6f2, #fff0f5);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      overflow: hidden;
+    }
+    img {
+      max-width: 280px;
+      margin-bottom: 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+    h1 {
+      font-size: 2.8rem;
+      margin: 10px 0;
+      color: #e91e63;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+    .buttons {
+      margin-top: 30px;
+      display: flex;
+      gap: 40px;
+    }
+    button {
+      font-size: 1.4rem;
+      padding: 14px 40px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    #yesBtn {
+      background: #4caf50;
+      color: white;
+    }
+    #yesBtn:hover {
+      background: #43a047;
+      transform: scale(1.1);
+    }
+    #noBtn {
+      background: #f44336;
+      color: white;
+    }
+    #noBtn:hover {
+      background: #e53935;
+    }
+    .hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: float 6s infinite linear;
+      opacity: 0.7;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); }
+      100% { transform: translateY(-150px) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <img id="cuteImg" src="https://gifdb.com/images/high/cute-love-bear-roses-ou7zho5oosxnpo6k.gif" alt="دب كيوت">
+
+  <h1 id="question">هل تكون رفيقي في عيد الحب؟ 💖</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">نعم بالطبع! 😍</button>
+    <button id="noBtn">فكر تاني...</button>
+  </div>
+
+  <script>
+    const noPhrases = [
+      "فكر تاني...",
+      "جد؟ 😢",
+      "آخر فرصة!",
+      "متأكد؟",
+      "هتندم بعدين!",
+      "يااه يلا قول نعم 😭",
+      "مش هتقدر تقاوم كتير!",
+      "أنا مستني نعم من زمان 💔",
+      "لسه بتفكر؟ 🥺"
+    ];
+
+    let noCount = 0;
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const question = document.getElementById("question");
+    const cuteImg = document.getElementById("cuteImg");
+
+    noBtn.addEventListener("click", () => {
+      noCount++;
+      const phraseIndex = Math.min(noCount - 1, noPhrases.length - 1);
+      noBtn.textContent = noPhrases[phraseIndex];
+
+      // كبر زر النعم شوية كل مرة
+      const currentSize = parseFloat(yesBtn.style.fontSize) || 1.4;
+      yesBtn.style.fontSize = (currentSize + 0.3) + "rem";
+      yesBtn.style.padding = (14 + noCount*5) + "px " + (40 + noCount*10) + "px";
+
+      // غير الصورة بعد عدد معين
+      if (noCount >= 5) {
+        cuteImg.src = "https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif";
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      question.innerHTML = "كنت عارف إنك هتقول نعم! 🥰<br>أحبك جدًا يا قلبي 💕💕";
+      cuteImg.src = "https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif";
+      noBtn.style.display = "none";
+      yesBtn.style.fontSize = "2rem";
+      yesBtn.style.background = "#ff4081";
+      yesBtn.disabled = true;
+
+      // أضف قلوب تطير
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+          const heart = document.createElement("div");
+          heart.classList.add("heart");
+          heart.innerHTML = "❤️";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+          heart.style.fontSize = (Math.random() * 1.5 + 1) + "rem";
+          document.getElementById("hearts").appendChild(heart);
+
+          setTimeout(() => heart.remove(), 7000);
+        }, i * 150);
+      }
+    });
+
+    // قلوب عشوائية في الخلفية من البداية
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = Math.random() > 0.5 ? "💗" : "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+      document.getElementById("hearts").appendChild(heart);
+      setTimeout(() => heart.remove(), 10000);
+    }, 2000);
+  </script>
+
+</body>
+</html>
